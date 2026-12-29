@@ -1,11 +1,11 @@
 # AI Agents Guide
 
-This repository is a modern React portfolio site built with TanStack Start and Vite+, optimized for Static Site Generation (SSG).
+This repository is a modern React portfolio site built with TanStack Start and Vite, optimized for Static Site Generation (SSG).
 
 ## Tech Stack
 
 - React 19
-- Vite+ (Unified toolchain)
+- Vite
 - TanStack Start (Full-stack framework)
 - Tailwind CSS 4
 - MDX for content
@@ -13,13 +13,11 @@ This repository is a modern React portfolio site built with TanStack Start and V
 
 ## Commands
 
-Vite+ replaces standalone tools for common tasks:
-
-- `vp install`: Install dependencies.
-- `vp dev`: Start the development server.
-- `vp build`: Build the production site.
-- `vp check`: Run linting, formatting, and type checks.
-- `vp run <script>`: Run custom scripts from `package.json`.
+- `pnpm install`: Install dependencies.
+- `pnpm dev`: Start the development server.
+- `pnpm build`: Build the production site.
+- `pnpm check`: Run linting, formatting, and type checks.
+- `pnpm run <script>`: Run custom scripts from `package.json`.
 
 ## Directory Structure
 
@@ -37,10 +35,10 @@ Tool configurations for Vite, Oxlint, and Oxfmt are unified in `vite.config.ts`.
 
 ## Build Pipeline
 
-The build process is managed by Vite+ and custom scripts in `package.json`:
+The build process is managed by pnpm and custom scripts in `package.json`:
 
 1. `generate:metadata`: Pre-calculates BlurHash and dimensions for images in `src/content`.
-2. `vp build`: Generates the static production build with prerendering enabled.
+2. `pnpm build`: Generates the static production build with prerendering enabled.
 3. `optimize:images`: Optimizes images in the production output directory (`dist/client/assets`).
 
 The static output is generated in `dist/client`.

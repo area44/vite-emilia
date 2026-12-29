@@ -1,9 +1,22 @@
-import React, { useState } from "react";
+import React from "react";
 
 import HeaderProject from "@/components/header-project";
 import Image from "@/components/image";
 import Layout from "@/components/layout";
-import Lightbox from "@/components/lightbox";
+import {
+  Lightbox,
+  LightboxClose,
+  LightboxContent,
+  LightboxHeader,
+  LightboxItem,
+  LightboxMedia,
+  LightboxNext,
+  LightboxPrevious,
+  LightboxSlide,
+  LightboxSlides,
+  LightboxZoom,
+  createLightboxHandle,
+} from "@/components/lightbox";
 import ProjectPagination from "@/components/project-pagination";
 import Seo from "@/components/seo";
 
@@ -51,14 +64,7 @@ const Project: React.FC<React.PropsWithChildren<EmiliaProjectProps>> = ({
   next,
   children,
 }) => {
-  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-
-  const openLightbox = (index: number) => setLightboxIndex(index);
-  const closeLightbox = () => setLightboxIndex(null);
-  const nextImage = () =>
-    setLightboxIndex((prev) => (prev === null ? null : (prev + 1) % images.length));
-  const prevImage = () =>
-    setLightboxIndex((prev) => (prev === null ? null : (prev - 1 + images.length) % images.length));
+  const handle = createLightboxHandle();
 
   return (
     <Layout>
@@ -76,7 +82,7 @@ const Project: React.FC<React.PropsWithChildren<EmiliaProjectProps>> = ({
             return (
               <button
                 key={image.url}
-                onClick={() => openLightbox(index)}
+                onClick={() => handle.open(String(index))}
                 className="relative h-auto w-full cursor-zoom-in border-none p-0 text-left outline-none md:h-64 md:w-auto md:grow lg:h-80"
                 style={{
                   flexBasis: `${ratio * 12}rem`,
@@ -101,15 +107,35 @@ const Project: React.FC<React.PropsWithChildren<EmiliaProjectProps>> = ({
         <ProjectPagination prev={prev} next={next} />
       </div>
 
-      {lightboxIndex !== null && (
-        <Lightbox
-          images={images}
-          index={lightboxIndex}
-          onClose={closeLightbox}
-          onPrev={prevImage}
-          onNext={nextImage}
-        />
-      )}
+      <Lightbox handle={handle}>
+        <LightboxContent aria-label="Project images">
+          <LightboxSlides>
+            {images.map((image, index) => (
+              <LightboxSlide key={image.url}>
+                <LightboxItem index={index} itemId={String(index)} caption={image.name}>
+                  <LightboxZoom>
+                    <LightboxMedia width={image.width ?? 0} height={image.height ?? 0}>
+                      <Image
+                        src={image.url}
+                        alt={image.name}
+                        hash={image.hash}
+                        width={image.width}
+                        height={image.height}
+                        className="block h-auto w-full"
+                      />
+                    </LightboxMedia>
+                  </LightboxZoom>
+                </LightboxItem>
+              </LightboxSlide>
+            ))}
+          </LightboxSlides>
+          <LightboxHeader>
+            <LightboxClose />
+          </LightboxHeader>
+          <LightboxPrevious />
+          <LightboxNext />
+        </LightboxContent>
+      </Lightbox>
     </Layout>
   );
 };

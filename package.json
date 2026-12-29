@@ -10,9 +10,9 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "dev": "node --run generate:metadata && vite dev",
     "build": "node --run generate:metadata && vite build && node --run optimize:images",
-    "oxlint": "oxlint",
-    "oxfmt": "oxfmt",
-    "check": "oxlint && oxfmt"
+    "lint": "oxlint --fix",
+    "fmt": "oxfmt",
+    "check": "oxlint && oxfmt --fix"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

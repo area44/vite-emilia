@@ -1,11 +1,12 @@
 "use client";
 
 import type { ComponentProps } from "react";
+
 import * as LightboxPrimitive from "@ramka/react/lightbox";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon, ZoomInIcon, ZoomOutIcon } from "lucide-react";
 
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 type ButtonStyleProps = Pick<ComponentProps<typeof Button>, "variant" | "size">;
 
@@ -25,7 +26,7 @@ function LightboxTrigger({
     <LightboxPrimitive.Trigger
       data-slot="lightbox-trigger"
       className={cn(
-        "cursor-zoom-in outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+        "focus-visible:ring-ring/50 cursor-zoom-in outline-none focus-visible:ring-3",
         className,
       )}
       {...props}

@@ -1,8 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
-import satteri from "vite-plugin-satteri";
 import { defineConfig } from "vite";
+import satteri from "vite-plugin-satteri";
 
 const base = process.env.BASE || "/";
 

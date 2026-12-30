@@ -1,4 +1,4 @@
-# AI Agents Guide
+# Agent Instructions
 
 This repository is a modern React portfolio site built with TanStack Start and Vite, optimized for Static Site Generation (SSG).
 
